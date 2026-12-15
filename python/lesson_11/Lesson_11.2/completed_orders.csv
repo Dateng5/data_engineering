@@ -1,0 +1,4 @@
+id,customer,amount,status
+1,Adam,250.0,completed
+2,Anna,500.0,completed
+4,Ewa,700.0,completed

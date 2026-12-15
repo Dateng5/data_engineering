@@ -1,0 +1,6 @@
+id,customer,amount,status
+1,Adam,250,completed
+2,Anna,500,completed
+3,Piotr,150,pending
+4,Ewa,700,completed
+5,Tomasz,100,rejected

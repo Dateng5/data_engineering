@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1,
+        "customer": "Adam",
+        "amount": 250,
+        "status": "completed"
+    },
+    {
+        "id": 2,
+        "customer": "Anna",
+        "amount": 500,
+        "status": "completed"
+    },
+    {
+        "id": 4,
+        "customer": "Ewa",
+        "amount": 700,
+        "status": "completed"
+    }
+]

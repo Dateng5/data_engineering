@@ -1,0 +1,8 @@
+{
+    "customers": [
+        {"id": 1, "name": "Adam", "age": 32},
+        {"id": 2, "name": "Anna", "age": 28},
+        {"id": 3, "name": "Piotr", "age": 35},
+        {"id": 4, "name": "Ewa", "age": 26}
+    ]
+}

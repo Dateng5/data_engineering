@@ -1,0 +1,19 @@
+[project]
+name = "lesson-14"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Analysisrep", email = "tolek4d@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+lesson-14 = "lesson_14:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"

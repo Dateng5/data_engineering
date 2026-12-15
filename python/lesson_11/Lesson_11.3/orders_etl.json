@@ -1,0 +1,9 @@
+{
+    "orders": [
+        {"id": 1, "customer": "Adam", "amount": 250, "status": "completed"},
+        {"id": 2, "customer": "Anna", "amount": 500, "status": "completed"},
+        {"id": 3, "customer": "Piotr", "amount": 150, "status": "pending"},
+        {"id": 4, "customer": "Ewa", "amount": 700, "status": "completed"},
+        {"id": 5, "customer": "Tomasz", "amount": 100, "status": "rejected"}
+    ]
+}

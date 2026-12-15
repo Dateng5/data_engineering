@@ -1,0 +1,33 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: etl-postgres
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: etl_database
+    volumes:
+      - etl-postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U root -d etl_database"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  python:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DB_USER: root
+      DB_PASSWORD: root
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: etl_database
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  etl-postgres-data:
