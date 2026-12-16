@@ -140,11 +140,83 @@ result12 = connection.execute("""
 
 result13 = connection.execute("""
     SELECT 
-        (SELECT COUNT(*)),
-        (SELECT COUNT(*) WHERE total_amount > 0 AND trip_distance > 0 AND passenger_count > 0)
+        COUNT(*) as total_records,
+        COUNT(*) FILTER(
+            WHERE
+                total_amount > 0
+                AND trip_distance > 0
+                AND passenger_count > 0
+        ) AS clean_records,
+        round((clean_records / NULLIF(total_records, 0)) * 100, 2) AS clean_percentage
     FROM read_parquet('data/yellow_tripdata_2025-01.parquet')
 """).fetchall()
 
 print(result13)
+
+# Przygotuj jedno zapytanie SQL z trzema metrykami:
+# 1. invalid_amount – liczba rekordów, gdzie total_amount <= 0.
+# 2. invalid_distance – liczba rekordów, gdzie trip_distance <= 0.
+# 3. invalid_passengers – liczba rekordów, gdzie passenger_count = 0.
+
+result14 = connection.execute("""
+    SELECT 
+        COUNT(*) FILTER(
+            WHERE total_amount <= 0
+        ) as invalid_amount,
+        COUNT(*) FILTER(
+            WHERE trip_distance <= 0
+        ) as invalid_distance,
+        COUNT(*) FILTER(
+            WHERE passenger_count = 0
+        ) as invalid_passengers
+    FROM read_parquet('data/yellow_tripdata_2025-01.parquet')
+""").fetchall()
+
+print(result14)
+
+result15 = connection.execute("""
+    SELECT 
+        COUNT(*),
+        COUNT(*) FILTER(
+            WHERE 
+                total_amount <= 0
+                OR trip_distance <= 0
+                OR passenger_count = 0
+        ) as invalid_records
+    FROM read_parquet('data/yellow_tripdata_2025-01.parquet')   
+""").fetchall()
+
+print(result15)
+
+# Przygotuj jedno zapytanie SQL zwracające cztery kolumny:
+# Kolumna	Znaczenie
+# total_records	Wszystkie rekordy
+# clean_records	Rekordy spełniające wszystkie trzy reguły
+# invalid_records	Rekordy naruszające przynajmniej jedną regułę
+# clean_percentage	Procent poprawnych rekordów
+
+result16 = connection.execute("""
+    SELECT 
+        COUNT(*) AS total_records,
+        COUNT(*) FILTER(
+            WHERE 
+                total_amount > 0
+                AND trip_distance > 0
+                AND passenger_count > 0
+        ) AS clean_records,
+        COUNT(*) FILTER(
+            WHERE
+                total_amount <= 0
+                OR trip_distance <= 0
+                OR passenger_count <= 0
+                OR total_amount IS NULL
+                OR trip_distance IS NULL
+                OR passenger_count IS NULL
+        ) AS invalid_records,
+        round((clean_records / NULLIF(total_records, 0)) * 100 , 2) as clean_percentage
+    FROM read_parquet('data/yellow_tripdata_2025-01.parquet')
+""").fetchall()
+
+print(result16)
 
 connection.close()
